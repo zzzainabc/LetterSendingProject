@@ -549,8 +549,8 @@ async function open(code, msg) {
         msg.textContent = "Letters can’t be loaded in this view. Sign in to Claude and reload.";
         return;
       }
-      (k = await keys(code.toUpperCase().replace(/[^A-Z0-9]/g, ""))),
-        (s = await db.doc("letters/" + k.id).get());
+      k = await keys(code.toUpperCase().replace(/[^A-Z0-9]/g, ""));
+      const s = await db.doc("letters/" + k.id).get();
       if (!s.exists) throw 0;
       const d = s.data();
       j = new TextDecoder().decode(
@@ -578,43 +578,73 @@ async function open(code, msg) {
         );
       } catch (e) {}
     }
-    app.replaceChildren(
-      el(
-        "div",
-        { className: "center" },
-        el("h1", { textContent: "open when " + L.when }),
-        el("p", { textContent: "Tap the envelope to break the seal." }),
-        envelope(() => {
-          if (track) {
-            stop();
-            vinyl(track);
-            au.play().catch(() => {});
-          } else play(L.music);
-          app.replaceChildren(el("div", { className: "center" }, envelope(null, true)));
-          setTimeout(() => {
-            app.replaceChildren(
-              el(
-                "div",
-                { style: "max-width:520px;margin:auto" },
-                paper(false),
-                el(
-                  "p",
-                  { className: "row" },
-                  btn("Stop music", () => (au ? au.pause() : stop())),
-                  btn("Close letter", () => {
-                    L = blank();
-                    home();
-                  }),
-                ),
-              ),
-            );
-          }, 1100);
-        }),
-      ),
-    );
+    showSealed(track);
   } catch (e) {
     msg.textContent = "No letter opened with that code. Check it and try again.";
   }
+}
+
+/* ========== Receiving a letter: the scrapbook opening ========== */
+
+function showSealed(track) {
+  app.replaceChildren(
+    el(
+      "div",
+      { className: "center" },
+      el("h1", { textContent: "open when " + L.when }),
+      el("p", { textContent: "Tap the envelope to break the seal." }),
+      envelope(() => unfold(track)),
+    ),
+  );
+}
+
+// The letter rises out of the open envelope
+function unfold(track) {
+  if (track) {
+    stop();
+    vinyl(track);
+    au.play().catch(() => {});
+  } else play(L.music);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return spread();
+
+  const peek = el("div", { className: "peek" }, L.to ? "Dear " + L.to + "," : "Dear you,");
+  const stage = el(
+    "div",
+    { className: "stage" },
+    el("img", { src: OPEN, alt: "Your letter sliding out of its envelope" }),
+    peek,
+    el("img", { src: OPEN, alt: "", className: "pocket" }),
+  );
+  app.replaceChildren(stage);
+  setTimeout(() => stage.classList.add("leaving"), 4000);
+  setTimeout(() => stage.isConnected && spread(), 4800);
+}
+
+// The finished scrapbook page: pieces settle into place one by one
+function spread() {
+  const sheet = paper(false);
+  const photo = sheet.querySelector(".pol");
+  sheet
+    .querySelectorAll("p")
+    .forEach((p, i) => (p.style.animationDelay = [1.2, 2.2, 3.6][i] + "s"));
+  sheet.querySelectorAll(".stk").forEach((s, i) => (s.style.animationDelay = 4.8 + i * 0.25 + "s"));
+
+  const page = el(
+    "div",
+    { className: "spread" + (photo ? " has-photo" : "") },
+    el("img", { className: "behind", src: SHUT, alt: "" }),
+    sheet,
+    el("span", { className: "tape" }),
+    el("img", { className: "dropped-seal", src: SEALS[L.seal] || SEALS[0], alt: "" }),
+  );
+  if (photo) page.append(photo);
+
+  const close = btn("Close letter", () => {
+    L = blank();
+    home();
+  });
+  const music = btn("Stop music", () => (au ? au.pause() : stop()));
+  app.replaceChildren(page, el("p", { className: "row after" }, music, close));
 }
 
 /* ========== Start ========== */
