@@ -96,8 +96,9 @@ const STARS = [
     "seal-17.png",
     "seal-18.png",
   ],
-  SHUT = "images/envelope/envelope-closed.png",
-  OPEN = "images/envelope/envelope-open.png";
+  
+  SHUT = "envelope-closed.png",
+  OPEN = "envelope-open.png";
 
 /* ========== App state and storage ========== */
 
