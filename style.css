@@ -93,6 +93,7 @@ button {
 .panel {
   display: grid;
   gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
   background: var(--card);
   padding: 16px;
   border-radius: 4px;
@@ -100,6 +101,7 @@ button {
 .panel label {
   display: grid;
   gap: 4px;
+  grid-template-columns: minmax(0, 1fr);
   font-weight: 700;
 }
 .row {
@@ -208,7 +210,7 @@ body {
   font:
     500 19px "Cormorant Garamond",
     serif;
-  background: #1f2a18 url(images/background/garden.jpg) center/cover fixed;
+  background: #1f2a18 url(garden.jpg) center/cover fixed;
 }
 main > .center,
 .panel {
