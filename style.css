@@ -1,0 +1,358 @@
+/* ========== Colors and theme ========== */
+
+:root {
+  color-scheme: light;
+  --sky: #f1d9c6;
+  --field: #8d9a6b;
+  --card: #fffaf1;
+  --ink: #35302a;
+  --berry: #a8323e;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --sky: #2b3440;
+    --field: #2c3826;
+    --card: #38332d;
+    --ink: #f3eadb;
+    --berry: #d65a66;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sky: #2b3440;
+  --field: #2c3826;
+  --card: #38332d;
+  --ink: #f3eadb;
+  --berry: #d65a66;
+}
+
+/* ========== Base page ========== */
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  font:
+    16px Karla,
+    sans-serif;
+  color: var(--ink);
+  background: linear-gradient(var(--sky) 45%, var(--field)) fixed;
+}
+main {
+  max-width: 920px;
+  margin: auto;
+  padding: 20px;
+}
+h1 {
+  font:
+    700 clamp(3rem, 10vw, 5rem) Caveat,
+    cursive;
+  margin: 0.2em 0 0;
+}
+
+/* ========== Buttons and form fields ========== */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid #9a8b73;
+  border-radius: 6px;
+  padding: 9px 12px;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+}
+.go {
+  background: var(--berry);
+  color: #fff;
+  border-color: var(--berry);
+  font-weight: 700;
+}
+
+/* ========== Layout ========== */
+
+.center {
+  text-align: center;
+}
+.studio {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  align-items: start;
+}
+.panel {
+  display: grid;
+  gap: 10px;
+  background: var(--card);
+  padding: 16px;
+  border-radius: 4px;
+}
+.panel label {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+}
+.row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ========== Letter paper ========== */
+
+.paper {
+  position: relative;
+  width: 100%;
+  min-height: 440px;
+  padding: 40px 26px 60px;
+  color: #35302a;
+  box-shadow: 3px 6px 18px #0004;
+  text-align: left;
+  overflow: hidden;
+  transform: rotate(-0.6deg);
+}
+.paper p {
+  white-space: pre-wrap;
+  line-height: 32px;
+  margin: 0 0 32px;
+  overflow-wrap: anywhere;
+}
+.stamp {
+  float: right;
+  font-size: 34px;
+  padding: 8px 10px;
+  margin: -20px -6px 8px 10px;
+  background: #f6ead2;
+  border: 4px dotted #b9a888;
+}
+.pol {
+  display: block;
+  width: 150px;
+  margin: 0 0 0 auto;
+  padding: 7px 7px 24px;
+  background: #fff;
+  transform: rotate(4deg);
+  box-shadow: 1px 3px 8px #0005;
+}
+.stk {
+  position: absolute;
+  font-size: 42px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transform: translate(-50%, -50%);
+}
+
+/* ========== Envelope and seal ========== */
+
+.env {
+  position: relative;
+  width: min(380px, 92vw);
+  height: 240px;
+  margin: 40px auto;
+  border: 0;
+  padding: 0;
+  display: block;
+  box-shadow: 0 10px 24px #0005;
+}
+.env:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 40%;
+  background: #0000001c;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+  width: 74px;
+  height: 74px;
+  border-radius: 47% 53% 50% 50%;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  box-shadow:
+    inset 0 0 0 7px #0002,
+    0 3px 6px #0006;
+}
+
+/* ========== Letter code ========== */
+
+.code {
+  font:
+    700 1.6rem "Courier Prime",
+    monospace;
+  word-break: break-all;
+  user-select: all;
+}
+textarea.code {
+  font-size: 0.8rem;
+  width: 100%;
+}
+
+/* ========== Garden theme (overrides the base styles) ========== */
+
+body {
+  font:
+    500 19px "Cormorant Garamond",
+    serif;
+  background: #1f2a18 url(images/background/garden.jpg) center/cover fixed;
+}
+main > .center,
+.panel {
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 12px 40px #0007;
+  backdrop-filter: blur(6px);
+}
+main > .center {
+  max-width: 600px;
+  margin: 4vh auto;
+}
+h1 {
+  font:
+    400 clamp(2.2rem, 8vw, 3.6rem) / 1.5 "Petit Formal Script",
+    cursive;
+}
+button,
+input,
+select,
+textarea {
+  border-radius: 30px;
+  border-color: #7d8a64;
+}
+textarea {
+  border-radius: 12px;
+}
+.go {
+  background: #47603a;
+  border-color: #47603a;
+}
+.env {
+  background: none;
+  box-shadow: none;
+  height: auto;
+  width: min(380px, 100%);
+  margin: 28px auto;
+  cursor: pointer;
+}
+.env:before {
+  content: none;
+}
+.env > img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 12px 14px #0007);
+}
+.env .seal {
+  top: 58%;
+  width: 24%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 3px #0008);
+}
+.env .post {
+  position: absolute;
+  right: 4%;
+  top: 5%;
+  width: 17%;
+  transform: rotate(5deg);
+}
+.stamp {
+  width: 92px;
+  padding: 0;
+  border: 0;
+  background: none;
+  filter: drop-shadow(1px 2px 2px #0006);
+}
+
+/* ========== Seal and sticker pickers ========== */
+
+.pick {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px;
+}
+.pick button {
+  flex: none;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 3px;
+}
+.pick button[aria-pressed="true"] {
+  border-color: var(--berry);
+}
+.pick img {
+  display: block;
+  width: 54px;
+  height: 60px;
+  object-fit: contain;
+}
+
+/* ========== Vinyl player ========== */
+
+.vinyl {
+  position: fixed;
+  z-index: 5;
+  right: 12px;
+  bottom: 0;
+  margin-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 8px 16px 8px 8px;
+  line-height: 1.2;
+  max-width: min(300px, 80vw);
+  box-shadow: 0 8px 20px #0007;
+}
+.disc {
+  flex: none;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: radial-gradient(#f4e9d0 0 3px, #a8323e 4px 12px, #0000 13px),
+    repeating-radial-gradient(#181818 0 2px, #333 3px 4px);
+  animation: spin 3s linear infinite paused;
+}
+.on .disc {
+  animation-play-state: running;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disc {
+    animation: none;
+  }
+}
+main {
+  padding-bottom: 100px;
+}
+
+/* ========== Star sticker size ========== */
+
+.stk {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  filter: drop-shadow(1px 2px 2px #0005);
+}
